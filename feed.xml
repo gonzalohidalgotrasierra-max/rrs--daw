@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+ <channel>
+ <title>Blog Tecnológico DAW - Lenguajes de Marcas</title>
+ <link>https://TU-USUARIO.github.io/rss-daw/</link>
+ <description>Noticias y recursos sobre desarrollo web y lenguajes de marcas para el módulo de 1.º DAW</description>
+ <item>
+ <title>Aprende desarrollo web con la guía de MDN</title>
+ <link>https://developer.mozilla.org/es/docs/Learn_web_development</link>
+ <pubDate>Wed, 02 Dec 2026 12:00:00 +0100</pubDate>
+ <description>Recurso de referencia para aprender HTML, CSS y JavaScript desde cero.</description>
+ <guid>https://developer.mozilla.org/es/docs/Learn_web_development</guid>
+ </item>
+ <item>
+ <title>XML: el estándar del W3C para lenguajes de marcas</title>
+ <link>https://www.w3.org/XML/</link>
+ <pubDate>Wed, 02 Dec 2026 13:00:00 +0100</pubDate>
+ <description>Página oficial del W3C con la especificación y recursos sobre XML.</description>
+ <guid>https://www.w3.org/XML/</guid>
+ </item>
+ </channel>
+</rss>

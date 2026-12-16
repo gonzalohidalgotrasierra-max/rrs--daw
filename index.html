@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog Tecnológico DAW</title>
+  <link rel="alternate" type="application/rss+xml" title="Blog Tecnológico DAW - Lenguajes de Marcas" href="https://TU-USUARIO.github.io/rss-daw/feed.xml" />
+</head>
+<body>
+  <h1>Blog Tecnológico DAW</h1>
+  <p>RSS (Really Simple Syndication) es un formato basado en XML que permite publicar las novedades de una web en un archivo aparte. Suscribirte te permite recibir las noticias nuevas en un agregador como Inoreader sin tener que visitar la web cada día.</p>
+  <p>
+    <a href="feed.xml">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Generic_Feed-icon.svg" alt="Icono RSS" width="24" height="24">
+      Suscríbete por RSS
+    </a>
+  </p>
+
+  <!-- Opcional: mostrar las noticias en esta misma web -->
+  <h2>Últimas noticias</h2>
+  <div id="contenedor-noticias"></div>
+  <script>
+    fetch('feed.xml')
+      .then(r => r.text())
+      .then(txt => {
+        const xml = new DOMParser().parseFromString(txt, 'application/xml');
+        const cont = document.getElementById('contenedor-noticias');
+        xml.querySelectorAll('item').forEach(item => {
+          const art = document.createElement('article');
+          const titulo = item.querySelector('title').textContent;
+          const enlace = item.querySelector('link').textContent;
+          const desc = item.querySelector('description').textContent;
+          art.innerHTML = '<h3><a href="' + enlace + '">' + titulo + '</a></h3><p>' + desc + '</p>';
+          cont.appendChild(art);
+        });
+      })
+      .catch(() => {
+        document.getElementById('contenedor-noticias').textContent = 'No se pudieron cargar las noticias.';
+      });
+  </script>
+</body>
+</html>
